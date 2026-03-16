@@ -1,0 +1,57 @@
+<div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <div class="row align-items-center">
+                    <div class="col-7">
+                        <h5 class="mb-0">Situation de l'Élevage</h5>
+                    </div>
+                    <div class="col-5 d-flex gap-2">
+                        <select name="selectedRaceId" class="form-select">
+                            <pre>{{ races() | json }} </pre>
+                            <option value="">Toutes les races</option>
+                            <option *ngFor="let r of races()" [value]="r.ID">{{ r.nom }}</option>
+                        </select>
+<!-- 
+                        <ng-template #empty>
+                            Aucune race trouvee
+                        </ng-template> -->
+                        <button class="btn btn-warning" (click)="chargerSituations()">Valider</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nom du lot</th>
+                                <th>Nombre de poules</th>
+                                <th>Achat (Ar)</th>
+                                <th>Sakafo (Ar)</th>
+                                <th>Poids moyen (kg)</th>
+                                <th>Nombre d'oeufs</th>
+                                <th>Valeur d'oeuf (Ar)</th>
+                                <th>Bénéfice (Ar)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let st of situations()">
+                                <td class="fw-bold">{{ st.nomLot }}</td>
+                                <td>{{ st.environnement.nombrePoules }}</td>
+                                <td>{{ st.financier.achat | number }}</td>
+                                <td>{{ st.financier.sakafo | number }}</td>
+                                <td>{{ st.environnement.poidsMoyen | number:'1.2-3' }}</td>
+                                <td>{{ st.environnement.nbAtody }}</td>
+                                <td>{{ st.financier.valeurAtody | number }}</td>
+                                <td [class.text-success]="st.financier.benefice > 0" 
+                                    [class.text-danger]="st.financier.benefice < 0" class="fw-bold">
+                                    {{ st.financier.benefice | number }}
+                                </td>
+                            </tr>
+                            <tr *ngIf="situations().length === 0">
+                                <td colspan="8" class="text-center">Aucune donnée disponible</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>

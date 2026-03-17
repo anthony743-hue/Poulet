@@ -8,12 +8,13 @@
                         <select name="selectedRaceId" class="form-select">
                             <pre>{{ races() | json }} </pre>
                             <option value="">Toutes les races</option>
-                            <option *ngFor="let r of races()" [value]="r.ID">{{ r.nom }}</option>
+                            <option *ngFor="let r of races()" [value]="r.ID">{{ r.Nom }}</option>
                         </select>
 <!-- 
                         <ng-template #empty>
                             Aucune race trouvee
                         </ng-template> -->
+                        <input type="date" name="date" id="" class="form-control" [formControl]="inputSituation">
                         <button class="btn btn-warning" (click)="chargerSituations()">Valider</button>
                     </div>
                 </div>

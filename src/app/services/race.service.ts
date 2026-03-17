@@ -12,14 +12,6 @@ export class RaceService {
     constructor(private http: HttpClient){}
 
     getRaces(): Observable<Race[]>{
-        return this.http.get<Race[]>(this.API_URL).pipe(
-            timeout(30000),
-            catchError(err => {
-                if(err.name === 'TimeoutError'){
-                    return throwError(() => new Error('LE serveur est lent'))
-                }
-                return throwError(() => err);
-            })
-        );
+        return this.http.get<Race[]>(this.API_URL);
     }
 }

@@ -14,7 +14,7 @@ import { RaceService } from './services/race.service';
 export class SituationComponent implements OnInit {
   races = signal<Race[]>([]);
   situations = signal<Situation[]>([]);
-  selectedRaceId = signal<string>('');
+  inputSelected = new FormControl('');
   inputSituation = new FormControl('');
 
   constructor(
@@ -24,11 +24,6 @@ export class SituationComponent implements OnInit {
 
   ngOnInit() {
     this.loadRaces();
-  }
-
-  onRaceChange(event: Event){
-    const elmt = event.target as HTMLSelectElement;
-    this.selectedRaceId.set(elmt.value);
   }
 
   loadRaces() {
@@ -42,7 +37,7 @@ export class SituationComponent implements OnInit {
   }
 
   chargerSituations() {
-    const raceId = this.selectedRaceId();
+    const raceId = this.inputSelected.value || '';
     const date = this.inputSituation.value;
     let objDate = new Date();
     if(date){

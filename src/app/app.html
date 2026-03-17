@@ -1,53 +1,58 @@
-<div class="container-fluid overflow-hidden">
-    <div class="row vh-100 overflow-auto">
-        <nav class="col-md-3 col-xl-6 px-sm-2 px-0 bg-dark shadow">
-            <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-4 text-white min-vh-100">
-                
-                <a routerLink="/" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-                    <span class="fs-4 d-none d-sm-inline fw-bold text-warning border-bottom border-warning pb-2">
-                        🐥 Poulet Manager
-                    </span>
-                </a>
+<div class="d-flex min-vh-100 bg-light">
+  <!-- Navbar Latérale -->
+  <nav class="bg-dark shadow-lg border-end border-secondary" style="width: 280px; position: fixed; height: 100vh; overflow-y: auto; z-index: 1000;">
+    <div class="d-flex flex-column h-100 text-white px-3 pt-4">
+      <!-- Logo -->
+      <a routerLink="/" class="d-flex align-items-center text-white text-decoration-none fw-bold mb-4 pb-3 border-bottom border-secondary">
+        <span class="fs-4 d-none d-sm-inline text-warning">🐥 Poulet Manager</span>
+        <span class="fs-5 d-sm-none text-warning">🐥</span>
+      </a>
 
-                <hr class=" border-secondary my-3">
+      <!-- Menu -->
+      <ul class="nav nav-pills flex-column gap-2 mb-auto">
+        <li class="nav-item">
+          <a 
+            routerLink="/situation" 
+            routerLinkActive="active"
+            class="nav-link px-3 py-2 text-white d-flex align-items-center gap-2 rounded-2 transition">
+            <i class="bi bi-graph-up fs-5"></i> 
+            <span class="d-none d-sm-inline small">Tableau de Bord</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/lots" 
+            routerLinkActive="active"
+            class="nav-link px-3 py-2 text-white d-flex align-items-center gap-2 rounded-2 transition">
+            <i class="bi bi-box-seam fs-5"></i> 
+            <span class="d-none d-sm-inline small">Gestion des Lots</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/incubation" 
+            routerLinkActive="active"
+            class="nav-link px-3 py-2 text-white d-flex align-items-center gap-2 rounded-2 transition">
+            <i class="bi bi-egg fs-5"></i> 
+            <span class="d-none d-sm-inline small">Incubation</span>
+          </a>
+        </li>
+      </ul>
 
-                <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start " id="menu">
-                    <li class="nav-item  mb-2">
-                        <a routerLink="/situation" routerLinkActive="active bg-warning text-dark fw-bold" 
-                           class="nav-link align-middle px-3 text-white d-flex align-items-center rounded-3">
-                            <i class="bi bi-graph-up fs-5"></i> 
-                            <span class="ms-2 d-none d-sm-inline">Tableau de Bord</span>
-                        </a>
-                    </li>
-                    <li class="nav-item  mb-2">
-                        <a routerLink="/lots" routerLinkActive="active bg-warning text-dark fw-bold" 
-                           class="nav-link align-middle px-3 text-white d-flex align-items-center rounded-3">
-                            <i class="bi bi-box-seam fs-5"></i> 
-                            <span class="ms-2 d-none d-sm-inline">Gestion des Lots</span>
-                        </a>
-                    </li>
-                    <li class="nav-item  mb-2">
-                        <a routerLink="/incubation" routerLinkActive="active bg-warning text-dark fw-bold" 
-                           class="nav-link align-middle px-3 text-white d-flex align-items-center rounded-3">
-                            <i class="bi bi-egg fs-5"></i> 
-                            <span class="ms-2 d-none d-sm-inline">Incubation</span>
-                        </a>
-                    </li>
-                </ul>
-
-                <hr class=" border-secondary">
-                
-                <div class="dropdown pb-4 mt-auto">
-                    <div class="d-flex align-items-center text-white text-decoration-none">
-                        <i class="bi bi-geo-alt text-warning me-2"></i>
-                        <small class="text-secondary d-none d-sm-inline">Madagascar &copy; 2026</small>
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        <main class="col-md-9 col-xl-6 ps-md-4 bg-light">
-            <router-outlet></router-outlet>
-        </main>
+      <!-- Footer -->
+      <div class="pt-3 border-top border-secondary mt-auto">
+        <div class="d-flex align-items-center justify-content-center justify-content-sm-start text-white gap-2">
+          <i class="bi bi-geo-alt text-warning"></i>
+          <small class="text-secondary d-none d-sm-inline">Madagascar &copy; 2026</small>
+        </div>
+      </div>
     </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1 overflow-auto" style="margin-left: 280px;">
+    <div class="p-4">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
 </div>

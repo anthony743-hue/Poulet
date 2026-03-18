@@ -1,0 +1,21 @@
+<div class="card col-md-6">
+    <div class="card-header">
+        <label for="qteM">Lot : </label>
+        <select name="" id="qteM" class="form-select" [formControl]="inputLot" >
+            <option *ngFor="let l of lots()" [value]="l.ID">{{ l.Nom }}</option>
+        </select>
+    </div>
+    <div class="card-body">
+        <div class="card-header">
+            <label for="qteF">Nombre de oeufs :</label>
+            <input type="number" name="" id="" [formControl]="inputAtody" class="form-control">
+        </div>
+        <div class="card-header">
+            <label for="">Date : </label>
+            <input type="date" name="" id="" class="form-control" [formControl]="inputDate">
+        </div>
+    </div>
+    <div class="card-footer">
+        <button class="btn w-100 bg-primary">Enregistrer</button>
+    </div>
+</div>

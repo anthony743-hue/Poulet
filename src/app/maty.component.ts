@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';import { MatyS
 import { LotService } from './services/lot.service';
 @Component({
   selector: 'app-maty',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormControl],
   templateUrl: './maty.html',
   encapsulation: ViewEncapsulation.None
 })
